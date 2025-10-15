@@ -4,7 +4,7 @@
     <title>Chatbot</title>
   </head>
 
-<!--todays class took 1h 34minutes -->
+<!--todays class took 2h 32minutes -->
 
 
 
@@ -21,7 +21,25 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     
     <script type="text/babel">
-       function  ChatInput  (){
+        function ChatInput({ chatmessages, setChatmessages }) {
+          const [inputText, setInputText] = React.useState('')
+          function SaveInputText(event) {
+            setInputText(event.target.value)
+          }
+          function sendMessage() {
+            setChatmessages([
+              ...chatmessages,
+              {
+                message: inputText,
+                sender: "User",
+                id: crypto.randomUUID
+              },
+            ]
+            )
+            setInputText('')//resets the input to empty
+            
+
+          }
         return (
           // When ever we use a div we render extra div elements which is not the best practice
           //to avoid this we use what we call fragments
@@ -32,9 +50,14 @@
           //   </div>
            <>
            <div className="flex flex-row items-center justify-center">
-              <input className="p-2 m-2 ml-2 rounded border-2" type="text" size="60" /> {/* this is a self clossing element*/}
+              <input className="p-2 m-2 ml-2 rounded border-2"
+                type="text"
+                size="60"
+                onChange={SaveInputText}
+                value={inputText}//resets the input to empty
+              /> {/* this is a self clossing element*/}
 
-              <button className="mr-2 bg-green-500 text-white rounded p-2" >Send</button>
+              <button className="mr-2 bg-green-500 text-white rounded p-2" onClick={sendMessage} >Send</button>
             </div>
            
              </>
@@ -81,52 +104,26 @@
           </>
         )
        }
-            function Chatmessages() {
-              const [chatmessages, setChatmessages] = React.useState([
-                {
-                  message: "Hello chatbot",
-                  sender: "User",
-                  id: 'id1'
-                },
-                {
-                  message: "Hello How may i help assist you",
-                  sender: "Chatbot",
-                  id: 'id2'
-                },
-                {
-                  message: "what is the trending now in the internet",
-                  sender: "User",
-                  id: 'id3'
-                },
-                {
-                  message: "Middle east tension",
-                  sender: "Chatbot",
-                  id: 'id4'
-                },
-                {
-                  message: "Thanks for the information",
-                  sender: "User",
-                  id: 'id5'
-                },
-              ])
-              // const [chatmessages, setChatmessages] = array
-              // const chatmessages = array[0]
-              // const setChatmessages = array[1]
-              // we have used destracturing to optimize the above code
+            function Chatmessages({ chatmessages }) {
+             /*
+              const [chatmessages, setChatmessages] = array
+              const chatmessages = array[0]
+              const setChatmessages = array[1]
+              we have used destracturing to optimize the above code
               function sendmessage (){
                 
-                //  chatmessages.push(
-                //   {
-                //     message: "Test",
-                //     sender: "User",
-                //     id: crypto.randomUUID()
-                //   },
-                //   console.log(chatmessages)
+                 chatmessages.push(
+                  {
+                    message: "Test",
+                    sender: "User",
+                    id: crypto.randomUUID()
+                  },
+                  console.log(chatmessages)
 
-                // )
-                //instead of updating the data in array as in the above we use the function const setChatmessages = array[1]
-                //here we are suppossed to copy the current array to make react very efficient
-                //we are going to spread the data using the spread opparator to copy the array
+                )
+                // instead of updating the data in array as in the above we use the function const setChatmessages = array[1]
+                // here we are suppossed to copy the current array to make react very efficient
+                // we are going to spread the data using the spread opparator to copy the array
                 setChatmessages([
                   ... chatmessages,
                   {
@@ -138,12 +135,12 @@
                 )
                 console.log(chatmessages)
                 
-              }
-               
+             }
+               */
 
                 return (
                   <>
-                      <button className="mr-2 bg-green-500 text-white rounded p-2" onClick={sendmessage} >Send</button>
+
                       {chatmessages.map((msg) => {
                         return (
                           <Chatmessage
@@ -157,14 +154,46 @@
                 );
               }
 
-            
+
        function App(){
+         const [chatmessages, setChatmessages] = React.useState([
+           {
+             message: "Hello chatbot",
+             sender: "User",
+             id: 'id1'
+           },
+           {
+             message: "Hello How may i help assist you",
+             sender: "Chatbot",
+             id: 'id2'
+           },
+           {
+             message: "what is the trending now in the internet",
+             sender: "User",
+             id: 'id3'
+           },
+           {
+             message: "Middle east tension",
+             sender: "Chatbot",
+             id: 'id4'
+           },
+           {
+             message: "Thanks for the information",
+             sender: "User",
+             id: 'id5'
+           },
+         ])
         
     return (
            <>
              <div className="flex flex-col">
-               <ChatInput />
-              <Chatmessages />
+          <ChatInput
+            chatmessages={chatmessages}
+            setChatmessages={setChatmessages}
+          />
+          <Chatmessages
+            chatmessages={chatmessages}
+          />
               
              </div>
            </>
