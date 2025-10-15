@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+
+<!--todays class took 1h 34minutes -->
+
+
+
+  <body>
+    <div class="js-container"></div>
+<!--
+    reat is an external library for building modern website faster
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    <script type="text/babel">
+       function  ChatInput  (){
+        return (
+          // When ever we use a div we render extra div elements which is not the best practice
+          //to avoid this we use what we call fragments
+          // <div>
+          //   <input type="text" /> {/* this is a self clossing element*/}
+            
+          //   <button>Send</button>
+          //   </div>
+           <>
+           <div className="flex flex-row items-center justify-center">
+              <input className="p-2 m-2 ml-2 rounded border-2" type="text" size="60" /> {/* this is a self clossing element*/}
+
+              <button className="mr-2 bg-green-500 text-white rounded p-2" >Send</button>
+            </div>
+           
+             </>
+        )
+       }
+       function Chatmessage({ message, sender }){
+        // const message = props.message
+        // const sender  = props.sender
+        // alternativelywe can use destracturing as below
+        //const {message,sender} = props
+        // you can also pass the below as the parrameter
+        //function Chatmessage({message,sender}){}
+       
+       const user = (<div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white text-3xl shadow-lg">
+           <i className="fa-solid fa-user"></i>
+         </div>)
+      const Chatbot = (<div className="w-10 h-10 bg-gradient-to-r from-indigo-600 to-cyan-400 rounded-full flex items-center justify-center text-white text-3xl shadow-lg">
+           <i className="fa-solid fa-robot"></i>
+           
+         </div>)
+        //  if (sender === 'User'){
+        //   return (
+        //     <>
+        //     <div className=" flex flex-row justify-center items-center mr-2">
+              
+        //         <p className="m-2 p-2 bg-gray-200 rounded-md ">{message}</p>
+        //         {user}
+        //       </div>
+        //     </>
+        //   )
+        //  }
+        return (
+          <>
+          
+            
+              <div className=" flex flex-row justify-center items-center mr-2">
+                {sender === 'Chatbot' && Chatbot}
+                <p className="m-2 p-2 bg-gray-200 rounded-md ">{message}</p>
+                {sender === 'User' && user}
+                
+              </div>
+          
+            
+          </>
+        )
+       }
+            function Chatmessages() {
+              const [chatmessages, setChatmessages] = React.useState([
+                {
+                  message: "Hello chatbot",
+                  sender: "User",
+                  id: 'id1'
+                },
+                {
+                  message: "Hello How may i help assist you",
+                  sender: "Chatbot",
+                  id: 'id2'
+                },
+                {
+                  message: "what is the trending now in the internet",
+                  sender: "User",
+                  id: 'id3'
+                },
+                {
+                  message: "Middle east tension",
+                  sender: "Chatbot",
+                  id: 'id4'
+                },
+                {
+                  message: "Thanks for the information",
+                  sender: "User",
+                  id: 'id5'
+                },
+              ])
+              // const [chatmessages, setChatmessages] = array
+              // const chatmessages = array[0]
+              // const setChatmessages = array[1]
+              // we have used destracturing to optimize the above code
+              function sendmessage (){
+                
+                //  chatmessages.push(
+                //   {
+                //     message: "Test",
+                //     sender: "User",
+                //     id: crypto.randomUUID()
+                //   },
+                //   console.log(chatmessages)
+
+                // )
+                //instead of updating the data in array as in the above we use the function const setChatmessages = array[1]
+                //here we are suppossed to copy the current array to make react very efficient
+                //we are going to spread the data using the spread opparator to copy the array
+                setChatmessages([
+                  ... chatmessages,
+                  {
+                    message: "Test",
+                    sender: "User",
+                    id: crypto.randomUUID
+                  },
+                ]
+                )
+                console.log(chatmessages)
+                
+              }
+               
+
+                return (
+                  <>
+                      <button className="mr-2 bg-green-500 text-white rounded p-2" onClick={sendmessage} >Send</button>
+                      {chatmessages.map((msg) => {
+                        return (
+                          <Chatmessage
+                            key={msg.id}
+                            message={msg.message}
+                            sender={msg.sender}
+                          />
+                        )
+                      })}
+                  </>
+                );
+              }
+
+            
+       function App(){
+        
+    return (
+           <>
+             <div className="flex flex-col">
+               <ChatInput />
+              <Chatmessages />
+              
+             </div>
+           </>
+         );
+       }
+     
+       
+      const container = document.querySelector('.js-container');
+  
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
